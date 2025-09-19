@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <h3>Analyze Component</h3>
+    <form id="analyzeForm">
+      <input type="text" id="componentName" placeholder="Enter component name" />
+      <button type="submit">Analyze</button>
+    </form>
+    <pre id="result"></pre>
+
+    <script>
+      document.getElementById('analyzeForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const name = document.getElementById('componentName').value;
+        const response = await fetch('/analyze', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({name})
+        });
+        const data = await response.json();
+        document.getElementById('result').textContent = JSON.stringify(data, null, 2);
+      });
+    </script>
+  </body>
+</html>

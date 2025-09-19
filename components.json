@@ -1,0 +1,5 @@
+[
+  {"name": "ATmega32"},
+  {"name": "ESP32"},
+  {"name": "MAX98357A"}
+]
